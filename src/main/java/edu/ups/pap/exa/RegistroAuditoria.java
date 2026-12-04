@@ -3,14 +3,20 @@ package edu.ups.pap.exa;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 public final class RegistroAuditoria implements Registro {
     // private final Registro siguiente;
-    private final List<Intento> intentos = new ArrayList<>();
+    private final List<Consumer<Intento>> intentos = new ArrayList<>();
 
     public RegistroAuditoria(Registro siguiente) {
-        // TODO: this.siguiente = Objects.requireNonNull(siguiente);
-        
+        Consumer<Intento> auditoria = cambio -> {
+            System.out.printf("[AUDITORÍA] ",
+                    cambio.codigo()
+
+            );
+
+        };
     }
 
     @Override

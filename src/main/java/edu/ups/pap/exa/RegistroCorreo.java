@@ -7,9 +7,10 @@ import java.util.regex.Pattern;
 import javax.sound.midi.Patch;
 
 public final class RegistroCorreo implements Registro {
-    // private final Registro siguiente;
+    private Registro siguiente;
+
     public RegistroCorreo(Registro siguiente) {
-        
+
     }
 
     /**
@@ -22,26 +23,23 @@ public final class RegistroCorreo implements Registro {
      */
     @Override
     public boolean registrar(Solicitud solicitud) {
-        ConfiguracionRegistro algo =ConfiguracionRegistro.obtenerInstancia();
+        ConfiguracionRegistro algo = ConfiguracionRegistro.obtenerInstancia();
         String correo = solicitud.correo();
 
-        if(solicitud == null && solicitud.correo() == null){
+        if (solicitud.correo() == null) {
             return false;
-        };
+        } else if (solicitud == null)
+            return false;
 
-            for(String nuevo: algo.dominiosPermitidos() ){
-             
-                Pattern pat = Pattern.compile(nuevo);
-                Matcher mat = pat.matcher(correo);
-                if(mat.matches()){
-                    if(registrar(solicitud)){
-                        return true;
-                    }
+        for (String nuevo : algo.dominiosPermitidos()) {
 
-
-                }
+            Pattern pat = Pattern.compile(nuevo);
+            Matcher mat = pat.matcher(correo);
+            if (mat.matches()) {
+                siguiente.registrar(solicitud);
             }
+        }
 
-       return true;
+        return true;
     }
 }
