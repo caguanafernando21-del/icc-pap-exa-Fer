@@ -1,6 +1,7 @@
 package edu.ups.pap.exa;
 
 import java.util.Set;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import javax.sound.midi.Patch;
@@ -8,6 +9,7 @@ import javax.sound.midi.Patch;
 public final class RegistroCorreo implements Registro {
     // private final Registro siguiente;
     public RegistroCorreo(Registro siguiente) {
+        
     }
 
     /**
@@ -21,16 +23,24 @@ public final class RegistroCorreo implements Registro {
     @Override
     public boolean registrar(Solicitud solicitud) {
         ConfiguracionRegistro algo =ConfiguracionRegistro.obtenerInstancia();
-        for(String nuevo: algo.dominiosPermitidos() ){
-             
-        
-        private final Pattern PATCH = PATCH.compile(nuevo); 
-        }
-       if(solicitud == null && solicitud.correo() == null){
-        return false;
-       }
+        String correo = solicitud.correo();
 
-       
+        if(solicitud == null && solicitud.correo() == null){
+            return false;
+        };
+
+            for(String nuevo: algo.dominiosPermitidos() ){
+             
+                Pattern pat = Pattern.compile(nuevo);
+                Matcher mat = pat.matcher(correo);
+                if(mat.matches()){
+                    if(registrar(solicitud)){
+                        return true;
+                    }
+
+
+                }
+            }
 
        return true;
     }

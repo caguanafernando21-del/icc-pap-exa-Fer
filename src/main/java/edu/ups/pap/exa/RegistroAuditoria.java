@@ -6,10 +6,11 @@ import java.util.Objects;
 
 public final class RegistroAuditoria implements Registro {
     // private final Registro siguiente;
-    // private final List<Intento> intentos = new ArrayList<>();
+    private final List<Intento> intentos = new ArrayList<>();
 
     public RegistroAuditoria(Registro siguiente) {
         // TODO: this.siguiente = Objects.requireNonNull(siguiente);
+        
     }
 
     @Override
