@@ -1,10 +1,13 @@
 package edu.ups.pap.exa;
 
+import java.util.Set;
+import java.util.regex.Pattern;
+
+import javax.sound.midi.Patch;
+
 public final class RegistroCorreo implements Registro {
     // private final Registro siguiente;
-
     public RegistroCorreo(Registro siguiente) {
-        // TODO
     }
 
     /**
@@ -17,7 +20,18 @@ public final class RegistroCorreo implements Registro {
      */
     @Override
     public boolean registrar(Solicitud solicitud) {
-        // TODO
+        ConfiguracionRegistro algo =ConfiguracionRegistro.obtenerInstancia();
+        for(String nuevo: algo.dominiosPermitidos() ){
+             
+        
+        private final Pattern PATCH = PATCH.compile(nuevo); 
+        }
+       if(solicitud == null && solicitud.correo() == null){
         return false;
+       }
+
+       
+
+       return true;
     }
 }

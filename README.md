@@ -6,7 +6,7 @@
 
 El laboratorio recibe solicitudes de acceso desde formularios institucionales. Necesita una configuración común, pasos que puedan combinarse para procesar las solicitudes y un mecanismo para avisar a quienes deben actuar cuando se acepta un registro. La auditoría debe conservar también los intentos rechazados.
 
-Completa los cinco archivos con `TODO`. A partir de los requerimientos, identifica qué decisión de diseño corresponde a cada responsabilidad.
+Completa los cinco archivos con `TODO`. A partir de los requerimientos, identifica qué decisión de diseño corresponde a cada reshttps://github.com/caguanafernando21-del/icc-pap-exa-Fer.gitponsabilidad.
 
 ## Contratos de implementación
 
